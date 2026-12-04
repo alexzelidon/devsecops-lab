@@ -1,0 +1,14 @@
+name: Jenkins
+on: [push, workflow_dispatch]
+jobs:
+  jenkins:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/jenkinsci/jenkinsfile-runner:master
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jenkinsci/jfr-container-action@master
+        with:
+          command: run
+          jenkinsfile: Jenkinsfile
+          pluginstxt: plugins.txt
